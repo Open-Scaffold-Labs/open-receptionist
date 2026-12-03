@@ -1,7 +1,9 @@
+import {guardMcpManifest} from '../../lib/mcpManifestGuard.mjs';
+
 export default function handler(req, res) {
+  if (guardMcpManifest(req, res)) return;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.status(200).send(JSON.stringify({
+  res.status(200).send(req.method === 'HEAD' ? undefined : JSON.stringify({
     protocol: 'openscaffold-mcp/v1',
     service: '@openscaffold/voice',
     version: '1.0.0',
