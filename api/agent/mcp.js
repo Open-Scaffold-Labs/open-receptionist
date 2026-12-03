@@ -5,7 +5,7 @@ export default function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.status(200).send(req.method === 'HEAD' ? undefined : JSON.stringify({
     protocol: 'openscaffold-mcp/v1',
-    service: '@openscaffold/voice',
+    service: '@openscaffold/receptionist-demo',
     version: '1.0.0',
     direction: 'bidirectional (inbound + outbound)',
     doors: ['human-ui', 'agent-mcp'],
